@@ -730,13 +730,13 @@ def render():
         col = REGION_COLORS[region]
         num = 16 + i
         cx = ax + (i // 8) * (col_w + 12)
-        cy = by + 22 + (i % 8) * 31
+        cy = by + 18 + (i % 8) * 32.5
         draw_text(cv, cx, cy, str(num), 10, col, 0.22)
         draw_text(cv, cx + 20, cy, region + " · " + source + " · " + badge, 7.5, MUTED, 0.16)
-        lines = wrap(text, 9, col_w - 20)
-        draw_text(cv, cx + 20, cy + 9, lines[0], 9, INK, 0.15)
+        lines = wrap(text, 8.5, col_w - 20)
+        draw_text(cv, cx + 20, cy + 10, lines[0], 8.5, INK, 0.15)
         if len(lines) > 1:
-            draw_text(cv, cx + 20, cy + 18.5, lines[1], 9, INK, 0.15)
+            draw_text(cv, cx + 20, cy + 21, lines[1], 8.5, INK, 0.15)
 
     # footer
     fy = by + bh + 8
